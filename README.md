@@ -9,6 +9,17 @@
 |---|---|
 | [証明の読み解きガイド](docs/PROOF_GUIDE_JA.md) | RH・GRHの命題、証明の全体構造、主要不等式、定理A・B・C、Leanファイルの対応を人間向けに説明 |
 | [人間による検証チェックリスト](docs/REVIEW_CHECKLIST_JA.md) | 命題の意味、一方向判定法、主要不等式、背景理論、学術的な検証で確認すべき項目 |
+| [元アーカイブ版Lean証明の構造解析](docs/ARCHIVE_REPOSITORY_ANALYSIS_JA.md) | Tomodovodoo/Riemannの実ソースを調査し、17,374,215行のアーカイブ構造、最終定理への依存関係、保型・Galois・p進理論の接続、検証上の注意を解説 |
+
+
+### 2つのソースリポジトリについて
+
+この解説では、性格の異なる2つのリポジトリを区別して扱う。
+
+- [lsernau/grh-lean](https://github.com/lsernau/grh-lean)：元の証明を短く書き直した版。READMEにはLeanによるビルド・検査結果が記載されている。
+- [Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann)：元の証明アーカイブをミラーした大規模版。READMEには17,374,215行のLeanソースが記載されているが、ビルド結果・カーネル検査結果は含まれていない。
+
+後者のソース構造を追加調査した結果は、上記の「元アーカイブ版Lean証明の構造解析」にまとめた。**一方のリポジトリで報告された検査結果を、もう一方の検査結果として扱わない**ことを明確にしている。
 
 ### 証明の中心的な流れ
 
