@@ -222,11 +222,11 @@ src/Main.lean
 
 ### 5.2 MainTheoremsCritical.lean：臨界線と算術的な補助結果
 
-`MainTheoremsCritical.lean` は、最終定理ファイルに加えて、次の小さなクラス数に関するファイルを読み込む。
+[`MainTheoremsCritical.lean`](https://github.com/Tomodovodoo/Riemann/blob/main/src/Supplements/Kernels/MainTheoremsCritical.lean) は、最終定理ファイルに加えて、次の小さなクラス数に関するファイルを読み込む。
 
-- `ClassNumberThree.lean`
-- `LenEqZeroIff.lean`
-- `OnePoint.lean`
+- [`ClassNumberThree.lean`](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/ClassNumberThree.lean)
+- [`LenEqZeroIff.lean`](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/LenEqZeroIff.lean)
+- [`OnePoint.lean`](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/OnePoint.lean)
 
 これらは、単なる関数等式の計算ではなく、数体のクラス数、p進的な係数環、コホモロジー群、変形・持ち上げの存在などを扱う算術的な構成に関係している。
 
@@ -333,7 +333,7 @@ s \longleftrightarrow 1-s
 
 ### 7.2 保型的な窓（automorphic window）
 
-`VwinOfRow.lean` では、同じGalois表現上の条件から `UpperTheory.Top.VWin` を導いている。
+[`VwinOfRow.lean`](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean) では、同じGalois表現上の条件から `UpperTheory.Top.VWin` を導いている。
 
 その内部では、次のような要素が結び付けられる。
 
@@ -346,7 +346,7 @@ s \longleftrightarrow 1-s
 
 ### 7.3 既知の数学文献との接続
 
-`TopMainZj.lean` は、開像条件から「文献に由来する入力」を組み立てる役割を持つ。
+[`TopMainZj.lean`](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean) は、開像条件から「文献に由来する入力」を組み立てる役割を持つ。
 
 ソース上では、例えば次の理論・結果の名前が現れる。
 
@@ -549,6 +549,13 @@ s \longleftrightarrow 1-s
 - [src/Statements.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Statements.lean)
 - [lakefile.toml](https://github.com/Tomodovodoo/Riemann/blob/main/lakefile.toml)
 - [MainTheoremsAll.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Supplements/Kernels/MainTheoremsAll.lean)
+- [MainTheorems.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Supplements/Kernels/MainTheorems.lean)
+- [MainTheoremsCritical.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Supplements/Kernels/MainTheoremsCritical.lean)
+- [TopMainZj.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean)
+- [VwinOfRow.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean)
+- [ClassNumberThree.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/ClassNumberThree.lean)
+- [LenEqZeroIff.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/LenEqZeroIff.lean)
+- [OnePoint.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/OnePoint.lean)
 - [MainConclusion.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean)
 - [ClaimStrip.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean)
 - [CorGKOf.lean](https://github.com/Tomodovodoo/Riemann/blob/main/src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/CorGKOf.lean)
