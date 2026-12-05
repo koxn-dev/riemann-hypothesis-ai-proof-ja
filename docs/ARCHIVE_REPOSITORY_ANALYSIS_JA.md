@@ -570,3 +570,237 @@ s \longleftrightarrow 1-s
 ---
 
 *本稿は公開されたソースコードとREADMEをもとにした二次的な構造解説である。元の証明の完全な翻訳、独立した数学的証明、査読済み論文、あるいはこのミラーのビルド成功報告ではない。*
+
+
+---
+
+## 13. Leanソースを直接照合した証明経路の詳細
+
+ここではREADMEやディレクトリ名から推測するのではなく、元アーカイブの次の実ファイルを取得し、宣言と証明項を照合した。
+
+- `src/Statements.lean`
+- `src/Main.lean`
+- `src/Supplements/Kernels/MainTheoremsAll.lean`
+- `src/Supplements/Kernels/MainTheorems.lean`
+- `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`
+- `src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean`
+- `src/Formalism/GammaFactorNonvanishing/CritLine.lean`
+- `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean`
+- `src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/CorGKOf.lean`
+- `src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/ClassNumberThree.lean`
+
+以下は取得できたソースに基づく説明である。import先の全依存ファイルを再ビルドしたという意味ではなく、また数学的な独立検証が完了したという意味でもない。
+
+### 13.1 最終命題をコードの型として読む
+
+`Statements.lean` では、最終的な主張を4つの命題として定義している。
+
+| Lean上の命題 | 型が述べている内容 |
+|---|---|
+| `RiemannZetaZerosOnLine` | ゼータ関数の零点について、負の偶数に対応する自明な零点を除き、実部が (1/2) であること。コード上では (s=1) も例外条件として明記される |
+| `DirichletLNonvanishingRightOfHalf` | 任意の正の法 (N)、ディリクレ指標 (chi)、複素数 (s) について、(operatorname{Re}(s)>1/2) かつ「(chi) が主指標でない、または (s
+e1)」なら (L(s,chi)
+e0) |
+| `DirichletLZerosOnLine` | (0<operatorname{Re}(s)<1) にあるディリクレL関数の零点は、実部が (1/2) であること |
+| `PrimitiveDirichletLZerosOnLine` | 上記の零点の結論を、原始指標に限定して述べたもの |
+
+ここで大切なのは、2番目の「右半平面での非零性」が、単なる補助的な性質ではなく、臨界線上への零点の位置決定に使われる中核命題だという点である。
+
+また、`RiemannZetaZerosOnLine` はソース上で独自に定義された命題であり、`RiemannHypothesis` はMathlib側の定義をimportしている。両者がどのように同値になるかは、最終定理の型とMathlibの定義を合わせて確認する必要がある。
+
+### 13.2 最終ファイルは証明を再掲せず、既存の定理を束ねる
+
+`src/Main.lean` の実際の内容は、次の構造である。
+
+```lean
+import Statements
+import Supplements.Kernels.MainTheoremsAll
+
+theorem riemannHypothesis : RiemannHypothesis := rhOfAll
+theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := rhOfAll
+theorem LFunction_ne_zero_of_half_lt_re :
+    DirichletLNonvanishingRightOfHalf := allChi
+theorem LFunction_eq_zero_re :
+    DirichletLZerosOnLine := claimAll.2.1
+theorem LFunction_eq_zero_re_of_isPrimitive :
+    PrimitiveDirichletLZerosOnLine := critAll
+```
+
+このファイルは、巨大な証明を直接展開していない。すでに別ファイルで構成された `rhOfAll`、`allChi`、`claimAll`、`critAll` を、外部から参照しやすい最終定理名に割り当てている。
+
+そのため、`Main.lean` だけを読んでも証明の核心は分からない。数学的な依存関係を追うには、これらの定理の定義元へ戻る必要がある。
+
+### 13.3 最終定理までのimport・定理の接続
+
+取得したファイルから直接確認できる接続は、次のように整理できる。
+
+```text
+src/Main.lean
+└─ Supplements/Kernels/MainTheoremsAll.lean
+   ├─ Supplements/Kernels/MainTheoremsCritical.lean
+   │  └─ Supplements/Kernels/MainTheorems.lean
+   │     ├─ Formalism/GammaFactorNonvanishing/CritLine.lean
+   │     ├─ CharacterBoxes/ClaimStrip.lean
+   │     └─ CharacterBoxes/MainConclusion.lean
+   └─ SmallClassNumbers/CorGKOf.lean
+```
+
+これは主要な接続だけを抜き出した図であり、全import・全依存関係を表したものではない。特に、ファイルがimportされていることと、そのファイル内の特定の定理が最終定理の証明項から実際に参照されていることは同じではない。後者を確定するには、Leanの依存関係・定理参照をさらに追跡する必要がある。
+
+`MainTheorems.lean` では、次の定義が明示されている。
+
+- `allChi` は `UpperTheory.FinalTheorems.everyCharacter` を参照する。
+- `rhOfAll` は `Formalism.VW.rh_of_every allChi` である。
+- `critAll` は `Formalism.VW.critLine allChi ...` を適用する。
+- `claimAll` は `allChi`、`Claim.strip allChi`、`Claim.zeta allChi` の3つを組にしている。
+
+この構成から、証明の大きな分岐は「全指標の右半平面非零性を作る部分」と「それを零点の位置へ変換する部分」に分けて読める。
+
+### 13.4 全指標の非零性を構成する入口
+
+`MainConclusion.lean` には、次の2段階が記述されている。
+
+1. `everyCharacter_of_row` は、Galois表現に関する `UpperTheory.GalStar.Row0b ...` という条件から、`UpperTheory.EveryCharacter` を導く。
+2. `everyCharacter` は、その条件として `UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter` を与え、最終的に全指標の非零性を得る。
+
+ソースの骨格は次のとおりである。
+
+```lean
+theorem UpperTheory.FinalTheorems.everyCharacter_of_row
+    (h : UpperTheory.GalStar.Row0b ...) :
+    UpperTheory.EveryCharacter :=
+  UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin
+    ⟨h, UpperTheory.Zero.LLC.recTExists, h⟩
+    (UpperTheory.One.vwin_of_row h)
+
+theorem UpperTheory.FinalTheorems.everyCharacter :
+    UpperTheory.EveryCharacter :=
+  UpperTheory.FinalTheorems.everyCharacter_of_row
+    UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter
+```
+
+ここで `EveryCharacter` は、すべての法・ディリクレ指標に対する右半平面非零性を表す。したがって、この箇所は、解析的な零点排除に必要な結論を、Galois表現・局所Langlands的な条件と文献由来の保型的入力から組み立てる接続点である。
+
+ただし、`galoisLocalGlobalStrong_recParameter` や `every_character_of_literature_of_vWin` の内部で使われる全仮定・全補題は、このファイルだけでは読み切れない。専門家による検証では、これらの型の定義元と証明依存先を追い、各仮定が意図した数学的定理を正確に表しているか確認する必要がある。
+
+### 13.5 VWin（保型的な窓）の構成
+
+`Vwin_of_row` の実際の証明は、Galois表現に関する条件 `h` から、次の呼び出しによって `UpperTheory.Top.VWin` を構成している。
+
+```lean
+UpperTheory.One.Join.automorphic_window_of_inputs
+  (UpperTheory.LiteratureTheorems.OpenImageCondition.mk h)
+  UpperTheory.BaseChangeIdentities.baseChangeN
+  h
+```
+
+ここから直接言えるのは、少なくともこの定理の証明が、
+
+- `OpenImageCondition.mk h` による開像条件のパッケージ化
+- `baseChangeN` という基底変換に関する入力
+- 元の条件 `h`
+
+を使って保型的な窓 `VWin` を得る、ということである。
+
+「窓」という名前だけから、その数学的な内容を一般的な意味で推測してはいけない。正確な定義・量化範囲・例外条件は `UpperTheory.Top.VWin` の定義と `automorphic_window_of_inputs` の型を確認して判断する必要がある。
+
+### 13.6 零点を臨界線へ移す議論：有限Euler因子
+
+`ClaimStrip.lean` の `factor_ne_zero` は、素数 (p) とディリクレ指標 (psi) に対して
+
+[
+1-psi(p)p^{-s}
+e0
+quad	ext{if}quad operatorname{Re}(s)>0
+]
+
+を証明する。
+
+証明の要点は、ディリクレ指標の値について (lVertpsi(p)Vertle1) が成り立ち、さらに (p>1) かつ (operatorname{Re}(s)>0) なら
+
+[
+lVert p^{-s}Vert=p^{-operatorname{Re}(s)}<1
+]
+
+となることである。したがって積のノルムも1未満であり、(psi(p)p^{-s}=1) は起こらない。
+
+続く `prim_zero` は、指標 (chi) のL関数がゼロなら、その原始指標 (chi.mathrm{primitiveCharacter}) のL関数もゼロになることを示す。ここでは `LFunction_changeLevel` による法の変更公式を使い、有限個のEuler因子の積がゼロになった可能性を調べる。各因子が `factor_ne_zero` で非零と分かるため、零点は原始指標側へ移る。
+
+この処理が必要なのは、関数等式を使う次の反射段階が、原始指標について適用される形で記述されているためである。
+
+### 13.7 零点を臨界線へ移す議論：完成L関数と関数等式
+
+`ClaimStrip.lean` の `gamma_ne_zero` は、実部が正の領域でディリクレL関数のガンマ因子が非零であることを示す。指標の偶奇でガンマ因子の定義を分け、実部が正のガンマ関数の非零性を使っている。
+
+次に `prim_reflect` は、原始指標 (psi) のL関数が (s) でゼロなら、逆指標 (psi^{-1}) のL関数が (1-s) でゼロになることを示す。論理は次の順である。
+
+1. (0<operatorname{Re}(s)<1) から (s
+e0) と (1-s
+e0) を得る。
+2. ガンマ因子が非零であることを使い、L関数の零点を完成L関数の零点へ移す。
+3. 原始指標の完成L関数に対する関数等式を適用する。
+4. 逆指標側のガンマ因子も非零であることを使い、完成L関数の零点を通常のL関数の零点へ戻す。
+
+つまり、零点の反射は「関数等式を一行適用すれば終わり」ではない。完成L関数と通常のL関数の間にあるガンマ因子が、対象領域でゼロにならないことを別に確認している。
+
+### 13.8 臨界帯の零点が実部 (1/2) に限られる理由
+
+`Claim.strip` は、右半平面非零性 `HalfPlane` から、臨界帯の零点に関する `Strip` を導く。
+
+(0<operatorname{Re}(s)<1) にある零点について、実部を次の3ケースに分ける。
+
+- **(operatorname{Re}(s)>1/2)：** 右半平面非零性 `HalfPlane` に直接反する。
+- **(operatorname{Re}(s)<1/2)：** まず `prim_zero` で原始指標へ移し、`prim_reflect` で (1-s) の零点を得る。すると (operatorname{Re}(1-s)>1/2) となり、右半平面非零性に反する。
+- **(operatorname{Re}(s)=1/2)：** 求める結論である。
+
+したがって、臨界帯の零点は実部 (1/2) に限られる。この議論は「右側を排除し、関数等式で左側を右側へ反射して排除する」という構造を持つ。
+
+### 13.9 ゼータ関数の場合の追加処理
+
+同じ `ClaimStrip.lean` の `zeta` は、ディリクレL関数の結論をゼータ関数へ移すだけでなく、実部が0以下の領域も別に処理している。
+
+- (0<operatorname{Re}(s)<1) では、法1の指標に対応するL関数との関係を使って `strip` を適用する。
+- (operatorname{Re}(s)ge1) では、ゼータ関数の既知の非零性を使う。
+- (operatorname{Re}(s)le0) では、完成ゼータ関数の関数等式で (s) を (1-s) 側へ移す。ガンマ関数の零点が負の偶数に対応することを確認し、命題で除外している自明な零点を切り分ける。
+
+このため、ゼータ関数の命題を確認するときは、単にL関数の臨界帯の議論だけでなく、負の実部の領域と自明な零点の扱いも確認対象になる。
+
+### 13.10 CritLine.leanとの関係
+
+`CritLine.lean` には、原始指標のL関数について、全指標の右半平面非零性から臨界線上の零点条件を得る `Formalism.VW.critLine` が定義されている。
+
+その証明も、完成L関数への移行、関数等式による (smapsto1-s) の反射、右半平面非零性との矛盾を使う。実部が (1/2) より大きい場合は直接矛盾し、小さい場合は逆指標へ反射して矛盾する。
+
+`MainTheorems.critAll` はこの `critLine` を呼び出している。一方、すべての指標を扱う `Claim.strip` は、非原始指標から原始指標への移行も含む。両方の実装が存在するため、検証ではそれぞれの対象範囲と例外条件が一致しているかを比較する価値がある。
+
+### 13.11 小クラス数・コホモロジー側の補助結果をより正確に読む
+
+`ClassNumberThree.lean` で実際に定義される `len` は、特定の二次体のクラス数だけを表すものではない。係数環 (O) 上の `ShaU` という加群に対する `Module.length` を、指標の捻りとパラメータ (e) を使って定義した量である。
+
+同ファイルの `Bound` は、一定の条件を満たす素数の有限集合について、
+
+1. 各 `len` が無限大ではないこと。
+2. (log l) で重み付けした長さの和が、(e+1) のある固定次数の多項式で抑えられること。
+
+を要求する。
+
+また、`classNumber_three` はコード中の特定の体 `Kstar 3` の類数が1であることを証明する。`bound_of` は `U3.CorGK` を仮定して `Bound` を導く。したがって、このファイルには類数の計算、局所条件の補助、加群長の評価が同居している。
+
+`CorGKOf.lean` の `litN` は、開像条件から局所入力・保型入力・Galoisコホモロジー入力・CMアーベル幾何入力を組み立て、`published_hypotheses_from_patching_alt` を通じて `corGK` を得る。その後、`bound` は `bound_of corGK` として上記の `Bound` へ進む。
+
+ここで注意すべきことは、これらの名前だけで数学的内容が完全に分かったことにはならない点である。特に、`litN` に束ねられた文献由来の各入力について、元の定理の仮定・結論とLean側の型が一致しているかを照合する必要がある。また、`MainTheoremsAll.lean` が `CorGKOf` をimportしていることだけから、`bound` が最終定理の証明項に不可欠な依存であると断定することもできない。実際の依存性は定理参照グラフで確認する必要がある。
+
+### 13.12 ソース照合から得られる検証上の優先順位
+
+実際のコードを踏まえると、専門家による検証では次の順に確認すると論点が明確になる。
+
+1. **命題の正確性：** `Statements.lean` の4命題とMathlibの `RiemannHypothesis` の定義を照合する。
+2. **右半平面非零性の核：** `everyCharacter` が依存する `galoisLocalGlobalStrong_recParameter`、`VWin`、文献由来の保型入力を追跡する。
+3. **保型的入力の適用条件：** `TopMainZj` とその下位定理について、局所・大域条件、基底変換、開像条件、適用対象の範囲を照合する。
+4. **指標の変更：** `prim_zero` の法変更公式と有限Euler因子の非零性を確認する。
+5. **関数等式：** 完成L関数・ガンマ因子・逆指標・(1-s) の対応を確認する。
+6. **ゼータ関数の例外：** 負の偶数、(s=0)、(s=1)、実部が1以上の領域の処理を確認する。
+7. **補助的な算術経路：** `CorGKOf`、`ClassNumberThree`、`LenEqZeroIff`、`OnePoint` の各型と文献上の仮定を確認する。
+8. **再現性：** このミラー固有のLean 4.33.1・Mathlib固定コミットでビルドし、最終定理の公理依存とカーネル検査結果を保存する。
+
+この優先順位は、証明が正しいと先に仮定するものではない。最終結論に直結する論理の接続と、数学的に重い入力を分離して監査するための読み方である。
