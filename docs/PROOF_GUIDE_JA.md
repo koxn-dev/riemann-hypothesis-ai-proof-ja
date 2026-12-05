@@ -649,26 +649,26 @@ lake env lean scripts/PrintAxioms.lean
 
 ## 13. 元アーカイブ版（Tomodovodoo/Riemann）との対応
 
-ここまで説明した主な証明の流れは、短く書き直された \`lsernau/grh-lean\` のソースを中心に追ったものだった。これに対し、[Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann) は、Levent Alpögeの元の証明アーカイブをミラーした別の大規模リポジトリである。
+ここまで説明した主な証明の流れは、短く書き直された `lsernau/grh-lean` のソースを中心に追ったものだった。これに対し、[Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann) は、Levent Alpögeの元の証明アーカイブをミラーした別の大規模リポジトリである。
 
 両者を同じ証明コードとして扱ってはいけない。元アーカイブはREADME記載で17,374,215行・175,187ファイルという大規模な構成で、Lean 4.33.1とMathlibの別コミットを指定している。一方、このミラーのREADMEはビルド結果・カーネル検査結果を含めていない。短縮版の検査報告を元アーカイブの検査結果として読み替えることはできない。
 
 ### 13.1 元アーカイブの最終定理
 
-元アーカイブの \`src/Main.lean\` は、最終的な5つの定理を宣言している。ただし、ここで証明を一から書いているのではなく、\`Supplements.Kernels.MainTheoremsAll\` から得られる結果を最終名に結び付けている。
+元アーカイブの `src/Main.lean` は、最終的な5つの定理を宣言している。ただし、ここで証明を一から書いているのではなく、`Supplements.Kernels.MainTheoremsAll` から得られる結果を最終名に結び付けている。
 
 特に重要なのは、次の依存関係である。
 
-- \`allChi\`：すべての法・指標について、実部が \(1/2\) より大きい場所でL関数が消えない。
-- \`rhOfAll\`：\`allChi\` からリーマン予想を導く。
-- \`critAll\`：原始指標に対する臨界帯の零点の位置を導く。
-- \`claimAll\`：半平面形、臨界帯形、ゼータ関数の結論をまとめる。
+- `allChi`：すべての法・指標について、実部が \(1/2\) より大きい場所でL関数が消えない。
+- `rhOfAll`：`allChi` からリーマン予想を導く。
+- `critAll`：原始指標に対する臨界帯の零点の位置を導く。
+- `claimAll`：半平面形、臨界帯形、ゼータ関数の結論をまとめる。
 
 この構成からも、証明の中心はまず「右半平面での非零性」を得ることにあると分かる。
 
 ### 13.2 非零性から臨界線への移行
 
-元アーカイブの \`CharacterBoxes/ClaimStrip.lean\` と \`Formalism/GammaFactorNonvanishing/CritLine.lean\` では、短縮版と共通する重要な論理が明示されている。
+元アーカイブの `CharacterBoxes/ClaimStrip.lean` と `Formalism/GammaFactorNonvanishing/CritLine.lean` では、短縮版と共通する重要な論理が明示されている。
 
 1. 実部が正なら、Euler因子 \(1-\chi(p)p^{-s}\) はゼロにならない。
 2. そのため、非原始指標の零点を原始指標の零点へ移すことができる。
@@ -688,9 +688,9 @@ lake env lean scripts/PrintAxioms.lean
 
 元アーカイブの大きな特徴は、最終的な零点の議論の背後に、保型形式・Galois表現・数体・p進コホモロジー・アーベル多様体などの理論が広く形式化されている点にある。
 
-特に、\`CharacterBoxes/MainConclusion.lean\` はGalois表現に関する強い入力から全指標の非零性へ進み、\`VwinOfRow.lean\` はその入力から保型的な「窓」を構成する。さらに \`TopMainZj.lean\` では、局所表現論、保型表現、Galoisコホモロジー、CM・アーベル幾何に由来する既知結果を束ねている。
+特に、`CharacterBoxes/MainConclusion.lean` はGalois表現に関する強い入力から全指標の非零性へ進み、`VwinOfRow.lean` はその入力から保型的な「窓」を構成する。さらに `TopMainZj.lean` では、局所表現論、保型表現、Galoisコホモロジー、CM・アーベル幾何に由来する既知結果を束ねている。
 
-もう一つの特徴が \`SmallClassNumbers/\` 以下の補助経路である。\`ClassNumberThree.lean\` は特定の二次体のクラス数に関する結果と、コホモロジー的な加群の長さの評価を扱う。\`LenEqZeroIff.lean\` は加群の長さゼロとコサイクルの消滅条件を対応させる。\`OnePoint.lean\` は局所データやGalois表現を含む対象の存在を構成し、\`CorGKOf.lean\` は文献由来の入力を統合して \`U3.CorGK\` や長さの評価へつなげる。
+もう一つの特徴が `SmallClassNumbers/` 以下の補助経路である。`ClassNumberThree.lean` は特定の二次体のクラス数に関する結果と、コホモロジー的な加群の長さの評価を扱う。`LenEqZeroIff.lean` は加群の長さゼロとコサイクルの消滅条件を対応させる。`OnePoint.lean` は局所データやGalois表現を含む対象の存在を構成し、`CorGKOf.lean` は文献由来の入力を統合して `U3.CorGK` や長さの評価へつなげる。
 
 ここでの説明はファイルの定義・定理名とコメントから読み取れる構造の要約である。各「文献由来の入力」がどの定理をどの仮定で形式化しているかは、宣言と依存先を個別に確認する必要がある。
 
@@ -698,10 +698,10 @@ lake env lean scripts/PrintAxioms.lean
 
 | 確認したいこと | 参照するリポジトリ |
 |---|---|
-| 証明の主要な数学的アイデアを追う | \`lsernau/grh-lean\` |
-| 主要不等式と素数和の評価を詳しく読む | \`lsernau/grh-lean\` の \`New/Reduction\` 以下 |
-| 元アーカイブの巨大な依存関係を見る | \`Tomodovodoo/Riemann\` |
-| 保型・Galois・p進・幾何の補助理論を調べる | \`Tomodovodoo/Riemann\` の \`Development\`、\`GroundTheory\`、\`Formalism\` など |
+| 証明の主要な数学的アイデアを追う | `lsernau/grh-lean` |
+| 主要不等式と素数和の評価を詳しく読む | `lsernau/grh-lean` の `New/Reduction` 以下 |
+| 元アーカイブの巨大な依存関係を見る | `Tomodovodoo/Riemann` |
+| 保型・Galois・p進・幾何の補助理論を調べる | `Tomodovodoo/Riemann` の `Development`、`GroundTheory`、`Formalism` など |
 | 機械検査の再現条件を調べる | 各リポジトリのREADMEを別々に確認する |
 
 元アーカイブの構造と主要ファイルへのリンクをさらに詳しく整理した資料は、[元アーカイブ版Lean証明の構造解析](ARCHIVE_REPOSITORY_ANALYSIS_JA.md) を参照。
