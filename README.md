@@ -1,5 +1,5 @@
 > [!NOTE]
-> このリポジトリは、[lsernau/grh-lean](https://github.com/lsernau/grh-lean) の形式証明を日本語で理解・検討するための解説プロジェクトです。ここに掲載している文章は独立に証明を再構築した査読論文ではありません。Leanによる形式検証と、数学者による独立した検証を区別して記述します。
+> このリポジトリは、[lsernau/grh-lean](https://github.com/lsernau/grh-lean) の短縮版形式証明と、[Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann) の元アーカイブを日本語で理解・検討するための解説プロジェクトです。ここに掲載している文章は独立に証明を再構築した査読論文ではありません。Leanによる形式検証と、数学者による独立した検証を区別して記述します。
 
 ## 詳しく読む
 
@@ -258,6 +258,11 @@ grh-leanは、リーマン予想およびディリクレL関数に関する一�
    https://github.com/lsernau/grh-lean/blob/main/grh-compact/README.md
 5. **Levent Alpöge, “A remark”** — 元となる証明に関する資料  
    https://alpo.ge/remark.pdf
+
+6. **Tomodovodoo/Riemann** — 元アーカイブ版のLeanソースとプロジェクト設定  
+   https://github.com/Tomodovodoo/Riemann
+7. **元アーカイブ版Lean証明の構造解析** — 本リポジトリ内の追加解説  
+   [docs/ARCHIVE_REPOSITORY_ANALYSIS_JA.md](docs/ARCHIVE_REPOSITORY_ANALYSIS_JA.md)
 
 ---
 
