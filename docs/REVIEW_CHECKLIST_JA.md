@@ -83,7 +83,26 @@
 - [ ] 必要に応じて引用元の原文献を読み、定理の適用条件を照合した。
 - [ ] 既存研究との関係および新規性について、専門家の評価を得た。
 
-## H. 学術的な受容
+## H. 元アーカイブ版（Tomodovodoo/Riemann）の確認
+
+対象：[Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann)
+
+- [ ] \`src/Statements.lean\` の4つの命題が、意図するRH・GRHの範囲と一致している。
+- [ ] \`src/Main.lean\` が \`Supplements.Kernels.MainTheoremsAll\` のどの定理を最終名に結び付けているか確認した。
+- [ ] \`MainTheorems.lean\` の \`allChi\`、\`rhOfAll\`、\`critAll\`、\`claimAll\` の型と依存関係を確認した。
+- [ ] \`CharacterBoxes/MainConclusion.lean\` の全指標非零性が、どのGalois表現上の条件と保型的入力から導かれるか確認した。
+- [ ] \`TopMainZj.lean\` がまとめる文献由来の局所表現論・保型表現・Galoisコホモロジー・CM幾何の入力について、個々の仮定と出典を確認した。
+- [ ] \`ClaimStrip.lean\` のEuler因子の非零性、原始指標への移行、ガンマ因子、関数等式の適用条件を確認した。
+- [ ] \`SmallClassNumbers\` 以下の \`ClassNumberThree\`、\`LenEqZeroIff\`、\`OnePoint\`、\`CorGKOf\` が担う補助結果と、最終定理との接続を確認した。
+- [ ] 文献由来の入力が、未証明の公理・仮定として導入されていないか、依存関係を含めて調べた。
+- [ ] \`lean-toolchain\` のLean 4.33.1と、\`lakefile.toml\` のMathlibコミットを一致させた。
+- [ ] このミラーの全default targetsを実際にビルドし、ログを保存した。
+- [ ] このミラーの最終定理について、使用公理を調べ、カーネル検査を実行した。
+- [ ] 検査に成功した場合、実行環境・コミットSHA・Lean/Mathlibのバージョン・ログを公開した。
+
+**重要：** Tomodovodoo/RiemannのREADMEは、ミラーにビルド結果・カーネル検査結果が含まれないと記載している。したがって、上記のビルド・検査項目は、READMEの記載だけでは完了扱いにできない。lsernau/grh-leanで報告された検査結果を、このミラーに転用してはならない。
+
+## I. 学術的な受容
 
 - [ ] 数論・解析的整数論・保型形式などの専門家による独立検証が行われた。
 - [ ] 人間向けの完全な証明論文が作成された。
