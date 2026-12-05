@@ -87,15 +87,15 @@
 
 対象：[Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann)
 
-- [ ] \`src/Statements.lean\` の4つの命題が、意図するRH・GRHの範囲と一致している。
-- [ ] \`src/Main.lean\` が \`Supplements.Kernels.MainTheoremsAll\` のどの定理を最終名に結び付けているか確認した。
-- [ ] \`MainTheorems.lean\` の \`allChi\`、\`rhOfAll\`、\`critAll\`、\`claimAll\` の型と依存関係を確認した。
-- [ ] \`CharacterBoxes/MainConclusion.lean\` の全指標非零性が、どのGalois表現上の条件と保型的入力から導かれるか確認した。
-- [ ] \`TopMainZj.lean\` がまとめる文献由来の局所表現論・保型表現・Galoisコホモロジー・CM幾何の入力について、個々の仮定と出典を確認した。
-- [ ] \`ClaimStrip.lean\` のEuler因子の非零性、原始指標への移行、ガンマ因子、関数等式の適用条件を確認した。
-- [ ] \`SmallClassNumbers\` 以下の \`ClassNumberThree\`、\`LenEqZeroIff\`、\`OnePoint\`、\`CorGKOf\` が担う補助結果と、最終定理との接続を確認した。
+- [ ] `src/Statements.lean` の4つの命題が、意図するRH・GRHの範囲と一致している。
+- [ ] `src/Main.lean` が `Supplements.Kernels.MainTheoremsAll` のどの定理を最終名に結び付けているか確認した。
+- [ ] `MainTheorems.lean` の `allChi`、`rhOfAll`、`critAll`、`claimAll` の型と依存関係を確認した。
+- [ ] `CharacterBoxes/MainConclusion.lean` の全指標非零性が、どのGalois表現上の条件と保型的入力から導かれるか確認した。
+- [ ] `TopMainZj.lean` がまとめる文献由来の局所表現論・保型表現・Galoisコホモロジー・CM幾何の入力について、個々の仮定と出典を確認した。
+- [ ] `ClaimStrip.lean` のEuler因子の非零性、原始指標への移行、ガンマ因子、関数等式の適用条件を確認した。
+- [ ] `SmallClassNumbers` 以下の `ClassNumberThree`、`LenEqZeroIff`、`OnePoint`、`CorGKOf` が担う補助結果と、最終定理との接続を確認した。
 - [ ] 文献由来の入力が、未証明の公理・仮定として導入されていないか、依存関係を含めて調べた。
-- [ ] \`lean-toolchain\` のLean 4.33.1と、\`lakefile.toml\` のMathlibコミットを一致させた。
+- [ ] `lean-toolchain` のLean 4.33.1と、`lakefile.toml` のMathlibコミットを一致させた。
 - [ ] このミラーの全default targetsを実際にビルドし、ログを保存した。
 - [ ] このミラーの最終定理について、使用公理を調べ、カーネル検査を実行した。
 - [ ] 検査に成功した場合、実行環境・コミットSHA・Lean/Mathlibのバージョン・ログを公開した。
