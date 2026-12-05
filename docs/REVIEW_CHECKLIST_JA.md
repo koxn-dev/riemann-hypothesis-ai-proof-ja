@@ -5,7 +5,7 @@
 
 ## A. 最終命題と定義の一致
 
-- [ ] \`Statements.lean\` にあるRH・GRHの命題が、標準的な数学上の主張と一致している。
+- [ ] `Statements.lean` にあるRH・GRHの命題が、標準的な数学上の主張と一致している。
 - [ ] 法 \(N\) が正であること、および全てのディリクレ指標を扱っていることを確認した。
 - [ ] 原始指標と非原始指標の扱いを確認した。
 - [ ] \(s=1\) の極と主指標の例外を正確に扱っている。
@@ -17,14 +17,14 @@
 - [ ] 指定されたLean v4.35.0でビルドした。
 - [ ] 指定されたMathlibのコミットを使用した。
 - [ ] 全ファイルのビルドが成功した。
-- [ ] 最終定理に \`sorry\` などの未完成証明が残っていないことを確認した。
-- [ ] \`PrintAxioms.lean\` で最終定理の公理依存を確認した。
+- [ ] 最終定理に `sorry` などの未完成証明が残っていないことを確認した。
+- [ ] `PrintAxioms.lean` で最終定理の公理依存を確認した。
 - [ ] 必要に応じてコンパイル済みモジュールをLeanカーネルで再検査した。
 - [ ] 独立検査ツールの再現条件と結果を確認した。
 
 ## C. 一方向判定法
 
-対象：\`src/New/Reduction/Zeros/Criterion.lean\`
+対象：`src/New/Reduction/Zeros/Criterion.lean`
 
 - [ ] 素数和の誤差項 \(R_q(x)\) の定義と正規化定数を確認した。
 - [ ] 素数 \(d\) を特定の剰余類から選ぶ議論を確認した。
@@ -38,9 +38,9 @@
 ## D. 主要不等式と三つの中核結果
 
 対象：
-- \`src/New/Reduction/MainInequality.lean\`
-- \`src/New/Reduction/ShortAndEnough.lean\`
-- \`src/New/Determinant/Twist/LongForms.lean\`
+- `src/New/Reduction/MainInequality.lean`
+- `src/New/Reduction/ShortAndEnough.lean`
+- `src/New/Determinant/Twist/LongForms.lean`
 
 - [ ] 定理Aの短い形式が空間を張るという主張を確認した。
 - [ ] 定理Aのノルム評価と格子指数の上界を確認した。
@@ -55,11 +55,11 @@
 ## E. 素数和の評価から非零性まで
 
 対象：
-- \`src/New/Reduction/PrimeSums.lean\`
-- \`src/New/Reduction/OneSidedBound.lean\`
-- \`src/New/Reduction/Zeros/PrimeNumberTheorem.lean\`
+- `src/New/Reduction/PrimeSums.lean`
+- `src/New/Reduction/OneSidedBound.lean`
+- `src/New/Reduction/Zeros/PrimeNumberTheorem.lean`
 
-- [ ] 合計誤差 \`totalRemainder\` と \(R_q(x)\) の関係式を確認した。
+- [ ] 合計誤差 `totalRemainder` と \(R_q(x)\) の関係式を確認した。
 - [ ] パラメータ \(x,x_1,b,m\) の大小関係が矛盾なく選べる。
 - [ ] 素数定理による \(x_1\) 側の誤差評価の条件を確認した。
 - [ ] \(R_{q_0}(x)\) の最終上界と定数を確認した。
@@ -68,7 +68,7 @@
 
 ## F. 臨界線への帰結
 
-対象：\`src/New/Main.lean\`
+対象：`src/New/Main.lean`
 
 - [ ] L関数の関数等式の適用条件を確認した。
 - [ ] \(s\) と \(1-s\) の零点対応が、ガンマ因子の零点・極を考慮して正しく行われている。
@@ -77,9 +77,9 @@
 
 ## G. 背景理論と文献
 
-- [ ] \`Lib\` 以下の重要な補助定理について、命題と仮定を確認した。
+- [ ] `Lib` 以下の重要な補助定理について、命題と仮定を確認した。
 - [ ] Mathlibからの引用・利用箇所を確認した。
-- [ ] \`REFERENCES.md\` の主要文献と、実際の利用箇所の対応を確認した。
+- [ ] `REFERENCES.md` の主要文献と、実際の利用箇所の対応を確認した。
 - [ ] 必要に応じて引用元の原文献を読み、定理の適用条件を照合した。
 - [ ] 既存研究との関係および新規性について、専門家の評価を得た。
 
