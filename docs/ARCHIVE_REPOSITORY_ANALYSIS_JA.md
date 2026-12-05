@@ -8,7 +8,7 @@
 > したがって、本稿はコードの構造や数学的な狙いを説明するものであり、このリポジトリの全ソースがコンパイル・検査に成功したと保証するものではない。
 
 **対象：** [Tomodovodoo/Riemann](https://github.com/Tomodovodoo/Riemann)  
-**確認したブランチ：** \`main\`  
+**確認したブランチ：** `main`  
 **確認日：** 2026年12月5日
 
 ---
@@ -36,28 +36,28 @@
 | 元の圧縮アーカイブ | 14分割、合計約239.3 MB |
 | Lean | 4.33.1 |
 
-この数字は、READMEが説明する \`src/\` 以下のスナップショットに関する値である。GitHubの画面上で表示されるリポジトリ容量や、APIで一度に取得できるファイル数とは異なる。
+この数字は、READMEが説明する `src/` 以下のスナップショットに関する値である。GitHubの画面上で表示されるリポジトリ容量や、APIで一度に取得できるファイル数とは異なる。
 
 ### 2.1 LeanとMathlibのバージョン
 
-\`lean-toolchain\` は次を指定している。
+`lean-toolchain` は次を指定している。
 
-\`\`\`text
+```text
 leanprover/lean4:v4.33.1
-\`\`\`
+```
 
-\`lakefile.toml\` はMathlibを次のコミットに固定している。
+`lakefile.toml` はMathlibを次のコミットに固定している。
 
-\`\`\`text
+```text
 0df444a360eaa60ab8c11dca51a86af692955474
-\`\`\`
+```
 
 さらに、ビルド設定では大きな証明を処理するため、スレッドスタックやheartbeatの上限などが大きく設定されている。
 
-- \`--tstack=400000\`
-- \`maxHeartbeats = 4000000\`
-- \`maxSynthPendingDepth = 3\`
-- \`autoImplicit = false\`
+- `--tstack=400000`
+- `maxHeartbeats = 4000000`
+- `maxSynthPendingDepth = 3`
+- `autoImplicit = false`
 
 これは、一般的なLeanの小規模プロジェクトに比べて、型クラス探索や証明タクティクスにかなり大きな計算資源を割り当てる設定である。
 
@@ -71,51 +71,51 @@ READMEは、このミラーにビルド結果やカーネル検査結果を含�
 
 ## 3. ソースコード全体の構造
 
-ルートの \`src/\` には、最終定理だけでなく、それを支える数学理論や補助定理が多数収録されている。主なディレクトリは次のとおり。
+ルートの `src/` には、最終定理だけでなく、それを支える数学理論や補助定理が多数収録されている。主なディレクトリは次のとおり。
 
 | ディレクトリ | 役割の概略 |
 |---|---|
-| \`Development/\` | 数論・保型形式・代数幾何などを組み合わせる研究上の構成と証明 |
-| \`CompanionTheory/\` | 保型表現、Bessel模型、スペクトル幾何などの補助理論 |
-| \`Formalism/\` | 証明で使う形式的な定義・一般補題・解析的評価 |
-| \`GroundTheory/\` | 数体、局所体、p進Hodge理論、コホモロジーなどの基礎理論 |
-| \`Lemmata/\` | 他の分野でも使える技術的な補題群 |
-| \`PositivityTheory/\` | 保型形式や表現論に関する正値性・既知結果の整理 |
-| \`ReciprocityTheory/\` | 類体論、Chebotarev、Galois理論、局所・大域体の相互関係 |
-| \`Supplements/\` | 複数の結果をまとめ、最終定理として利用する入口 |
-| \`BuildAid/\` | Leanのライブラリ提案機能などに対するビルド補助設定 |
+| `Development/` | 数論・保型形式・代数幾何などを組み合わせる研究上の構成と証明 |
+| `CompanionTheory/` | 保型表現、Bessel模型、スペクトル幾何などの補助理論 |
+| `Formalism/` | 証明で使う形式的な定義・一般補題・解析的評価 |
+| `GroundTheory/` | 数体、局所体、p進Hodge理論、コホモロジーなどの基礎理論 |
+| `Lemmata/` | 他の分野でも使える技術的な補題群 |
+| `PositivityTheory/` | 保型形式や表現論に関する正値性・既知結果の整理 |
+| `ReciprocityTheory/` | 類体論、Chebotarev、Galois理論、局所・大域体の相互関係 |
+| `Supplements/` | 複数の結果をまとめ、最終定理として利用する入口 |
+| `BuildAid/` | Leanのライブラリ提案機能などに対するビルド補助設定 |
 
 ここで注意したいのは、これらが単純な「上から順に実行される手順」ではないことだ。Leanでは各ファイルが別のファイルをimportし、定義や補題の依存関係によって全体がつながっている。
 
 ### 3.1 Development：主な数学的開発
 
-\`Development/\` の直下には、少なくとも次の大きな領域がある。
+`Development/` の直下には、少なくとも次の大きな領域がある。
 
-- \`AbelianVarietyTheory/\`：アーベル多様体、周期、格子、Hecke作用素、p進的な構造など。
-- \`AutomorphicArithmetic/\`：保型形式、数体、Galois表現、モジュラリティ、テータ対応、Selmer的な構成など。
-- \`AutomorphicSpectrum/\`：保型スペクトルや表現の分解・分類に関係する部分。
-- \`DiscreteGroups/\`：離散群の構造。
-- \`EtaleCohomology/\`：エタールコホモロジー。
-- \`ResolutionOfSingularities/\`：特異点解消に関係する理論。
-- \`WeilBound/\`：Weil型評価や表現論的な基盤。
+- `AbelianVarietyTheory/`：アーベル多様体、周期、格子、Hecke作用素、p進的な構造など。
+- `AutomorphicArithmetic/`：保型形式、数体、Galois表現、モジュラリティ、テータ対応、Selmer的な構成など。
+- `AutomorphicSpectrum/`：保型スペクトルや表現の分解・分類に関係する部分。
+- `DiscreteGroups/`：離散群の構造。
+- `EtaleCohomology/`：エタールコホモロジー。
+- `ResolutionOfSingularities/`：特異点解消に関係する理論。
+- `WeilBound/`：Weil型評価や表現論的な基盤。
 
 この構成から分かるのは、最終的なL関数の零点評価だけを単独で証明しているのではなく、その前段に膨大な代数・幾何・表現論の道具を用意しているということだ。
 
 ### 3.2 CompanionTheory：保型表現の補助理論
 
-\`CompanionTheory/\` には、例えば次の分野が見える。
+`CompanionTheory/` には、例えば次の分野が見える。
 
-- \`AutomorphicTheory/BesselOrbitBounds\`
-- \`AutomorphicTheory/BesselWaveGrids\`
-- \`AutomorphicTheory/CompactTopologicalForms\`
-- \`AutomorphicTheory/HarishChandraMultiplicity\`
-- \`AutomorphicTheory/LocalBesselUniqueness\`
-- \`AutomorphicTheory/TemperedLocalSpectra\`
-- \`EightfoldTheory/\`
-- \`HarishChandraModules/\`
-- \`RealGroups/\`
-- \`SpectralGeometry/\`
-- \`ThickeningEstimates/\`
+- `AutomorphicTheory/BesselOrbitBounds`
+- `AutomorphicTheory/BesselWaveGrids`
+- `AutomorphicTheory/CompactTopologicalForms`
+- `AutomorphicTheory/HarishChandraMultiplicity`
+- `AutomorphicTheory/LocalBesselUniqueness`
+- `AutomorphicTheory/TemperedLocalSpectra`
+- `EightfoldTheory/`
+- `HarishChandraModules/`
+- `RealGroups/`
+- `SpectralGeometry/`
+- `ThickeningEstimates/`
 
 Bessel模型は、保型表現の関数や線形汎関数を特定の部分群に沿って調べる道具である。Bessel積分やその一意性・評価は、表現の識別やスペクトル的な評価と結び付く。
 
@@ -123,7 +123,7 @@ Bessel模型は、保型表現の関数や線形汎関数を特定の部分群�
 
 ### 3.3 GroundTheory：基礎となる数論・幾何
 
-\`GroundTheory/\` には、次の領域が置かれている。
+`GroundTheory/` には、次の領域が置かれている。
 
 - 算術幾何
 - 保型形式
@@ -141,11 +141,11 @@ Bessel模型は、保型表現の関数や線形汎関数を特定の部分群�
 
 ### 3.4 Formalism・Lemmata・ReciprocityTheory
 
-\`Formalism/\` はさらに細かく、ガンマ因子の非零性、Landau型の零点排除、L関数の評価、Galoisコホモロジー、格子、テータ関数、素数の存在などを扱う。
+`Formalism/` はさらに細かく、ガンマ因子の非零性、Landau型の零点排除、L関数の評価、Galoisコホモロジー、格子、テータ関数、素数の存在などを扱う。
 
-\`ReciprocityTheory/\` は、類体論、Chebotarevの定理、Galois群、局所体、幾何数論、群コホモロジーなどをまとめている。
+`ReciprocityTheory/` は、類体論、Chebotarevの定理、Galois群、局所体、幾何数論、群コホモロジーなどをまとめている。
 
-\`Lemmata/\` は、行列式、格子、分母の除去、固有ベクトル、積分、評価不等式など、証明中で繰り返し使う技術的結果の集合である。
+`Lemmata/` は、行列式、格子、分母の除去、固有ベクトル、積分、評価不等式など、証明中で繰り返し使う技術的結果の集合である。
 
 このように、元アーカイブは「RHを証明する数本のファイル」ではなく、最終結果の背後にある広い数学的環境を含む巨大な形式化プロジェクトとして構成されている。
 
@@ -153,11 +153,11 @@ Bessel模型は、保型表現の関数や線形汎関数を特定の部分群�
 
 ## 4. 最終定理の入口を実際のLeanコードから読む
 
-このリポジトリでは、最終定理への入口が \`src/Main.lean\` に置かれている。
+このリポジトリでは、最終定理への入口が `src/Main.lean` に置かれている。
 
 その内容は非常に短い。
 
-\`\`\`lean
+```lean
 import Statements
 import Supplements.Kernels.MainTheoremsAll
 
@@ -170,15 +170,15 @@ theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := a
 theorem LFunction_eq_zero_re : DirichletLZerosOnLine := claimAll.2.1
 
 theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := critAll
-\`\`\`
+```
 
 つまり、ここで新たな計算を大量に行っているわけではない。すでに別のファイルで構成された定理を、最終的な名前に結び付けている。
 
-実際に数学的な内容を理解するには、\`Supplements/Kernels/MainTheoremsAll.lean\` から依存関係を逆にたどる必要がある。
+実際に数学的な内容を理解するには、`Supplements/Kernels/MainTheoremsAll.lean` から依存関係を逆にたどる必要がある。
 
 ### 4.1 Statements.lean：何を主張するのか
 
-\`src/Statements.lean\` は、4つの命題を定義している。
+`src/Statements.lean` は、4つの命題を定義している。
 
 1. ゼータ関数の非自明な零点の実部が \(1/2\) であること。
 2. ディリクレL関数が \(\operatorname{Re}(s)>1/2\) で消えないこと。ただし主指標の \(s=1\) は例外。
@@ -193,7 +193,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine := 
 
 公開ソースから確認できる主要なimport関係を、簡略化して示す。
 
-\`\`\`text
+```text
 src/Main.lean
 └─ Supplements/Kernels/MainTheoremsAll.lean
    ├─ Supplements/Kernels/MainTheoremsCritical.lean
@@ -205,36 +205,36 @@ src/Main.lean
    │  ├─ SmallClassNumbers/LenEqZeroIff.lean
    │  └─ SmallClassNumbers/OnePoint.lean
    └─ SmallClassNumbers/CorGKOf.lean
-\`\`\`
+```
 
 これは理解のための抜粋であり、実際のimport関係をすべて列挙したものではない。各ファイルの内部には、さらに多数の依存先がある。
 
 ### 5.1 MainTheorems.lean：半平面の非零性から最終定理へ
 
-\`Supplements/Kernels/MainTheorems.lean\` では、次の定理を構成している。
+`Supplements/Kernels/MainTheorems.lean` では、次の定理を構成している。
 
-- \`allChi\`：すべての法・すべてのディリクレ指標に対し、実部が \(1/2\) より大きい領域でL関数が消えない。
-- \`rhOfAll\`：上記の結果からリーマン予想を導く。
-- \`critAll\`：原始指標のL関数について、臨界帯の零点が実部 \(1/2\) にあることを導く。
-- \`claimAll\`：半平面形、臨界帯形、ゼータ関数の命題をまとめたもの。
+- `allChi`：すべての法・すべてのディリクレ指標に対し、実部が \(1/2\) より大きい領域でL関数が消えない。
+- `rhOfAll`：上記の結果からリーマン予想を導く。
+- `critAll`：原始指標のL関数について、臨界帯の零点が実部 \(1/2\) にあることを導く。
+- `claimAll`：半平面形、臨界帯形、ゼータ関数の命題をまとめたもの。
 
-したがって、中心となる課題は \`allChi\`、つまりL関数の右半平面における非零性を作る部分である。
+したがって、中心となる課題は `allChi`、つまりL関数の右半平面における非零性を作る部分である。
 
 ### 5.2 MainTheoremsCritical.lean：臨界線と算術的な補助結果
 
-\`MainTheoremsCritical.lean\` は、最終定理ファイルに加えて、次の小さなクラス数に関するファイルを読み込む。
+`MainTheoremsCritical.lean` は、最終定理ファイルに加えて、次の小さなクラス数に関するファイルを読み込む。
 
-- \`ClassNumberThree.lean\`
-- \`LenEqZeroIff.lean\`
-- \`OnePoint.lean\`
+- `ClassNumberThree.lean`
+- `LenEqZeroIff.lean`
+- `OnePoint.lean`
 
 これらは、単なる関数等式の計算ではなく、数体のクラス数、p進的な係数環、コホモロジー群、変形・持ち上げの存在などを扱う算術的な構成に関係している。
 
 ### 5.3 MainTheoremsAll.lean：残りの算術的な条件を結合する
 
-\`MainTheoremsAll.lean\` は、\`MainTheoremsCritical\` に加えて \`CorGKOf.lean\` を読み込む。
+`MainTheoremsAll.lean` は、`MainTheoremsCritical` に加えて `CorGKOf.lean` を読み込む。
 
-この追加ファイルは、ある種のGalois・コホモロジー・保型性に関する入力を組み立て、\`U3.CorGK\` という結果を導き、さらに \`Bound\` という評価へつなげている。
+この追加ファイルは、ある種のGalois・コホモロジー・保型性に関する入力を組み立て、`U3.CorGK` という結果を導き、さらに `Bound` という評価へつなげている。
 
 このため、元アーカイブの証明は、解析的な零点の議論だけで完結しているのではない。数体・Galois表現・保型性・コホモロジー・局所的な持ち上げなどの補助定理が、最終的なL関数の結論の土台になっている。
 
@@ -246,7 +246,7 @@ src/Main.lean
 
 ### 6.1 右半平面での非零性
 
-\`UpperTheory.EveryCharacter\` は、
+`UpperTheory.EveryCharacter` は、
 
 \[
 \operatorname{Re}(s)>\frac12
@@ -260,7 +260,7 @@ L(s,\chi)\ne0
 
 ### 6.2 非原始指標から原始指標へ
 
-\`ClaimStrip.lean\` は、非原始指標に対応するL関数の零点を、その原始指標に対応するL関数の零点に移す補題を持つ。
+`ClaimStrip.lean` は、非原始指標に対応するL関数の零点を、その原始指標に対応するL関数の零点に移す補題を持つ。
 
 ディリクレL関数の法を引き上げると、元のL関数に有限個のEuler因子が掛け合わされる。そこで、実部が正なら各Euler因子
 
@@ -303,7 +303,7 @@ s \longleftrightarrow 1-s
 
 だけである。
 
-この議論は \`Claim.prim_reflect\` と \`Claim.strip\` に記述されている。
+この議論は `Claim.prim_reflect` と `Claim.strip` に記述されている。
 
 ### 6.4 ゼータ関数への適用
 
@@ -319,21 +319,21 @@ s \longleftrightarrow 1-s
 
 ## 7. 右半平面の非零性を作る大域的な構成
 
-最終結果を支える大きな部分は、\`CharacterBoxes/MainConclusion.lean\` と、その背後の保型・Galois理論の構成である。
+最終結果を支える大きな部分は、`CharacterBoxes/MainConclusion.lean` と、その背後の保型・Galois理論の構成である。
 
 ### 7.1 最終的な入力はGalois表現に関係する条件
 
-\`MainConclusion.lean\` では、ある種の行列表示・Galois表現に関する条件
+`MainConclusion.lean` では、ある種の行列表示・Galois表現に関する条件
 
-\`UpperTheory.GalStar.Row0b fun h rc => UpperTheory.Zero.LLC.IsRecT h rc\`
+`UpperTheory.GalStar.Row0b fun h rc => UpperTheory.Zero.LLC.IsRecT h rc`
 
-から、すべてのディリクレ指標に対する非零性 \`UpperTheory.EveryCharacter\` を導いている。
+から、すべてのディリクレ指標に対する非零性 `UpperTheory.EveryCharacter` を導いている。
 
 この条件をここでは「最終段階に必要なGalois表現上の局所・大域的な入力」と理解すればよい。具体的な定義や仮定は、元コードの該当する型・定理を読む必要がある。
 
 ### 7.2 保型的な窓（automorphic window）
 
-\`VwinOfRow.lean\` では、同じGalois表現上の条件から \`UpperTheory.Top.VWin\` を導いている。
+`VwinOfRow.lean` では、同じGalois表現上の条件から `UpperTheory.Top.VWin` を導いている。
 
 その内部では、次のような要素が結び付けられる。
 
@@ -342,11 +342,11 @@ s \longleftrightarrow 1-s
 - 保型表現に対する局所・大域入力
 - 特定の族に対する保型性の成立範囲
 
-この \`VWin\` を使い、\`MainConclusion.lean\` の \`every_character_of_literature_of_vWin\` が全指標の非零性へつなげている。
+この `VWin` を使い、`MainConclusion.lean` の `every_character_of_literature_of_vWin` が全指標の非零性へつなげている。
 
 ### 7.3 既知の数学文献との接続
 
-\`TopMainZj.lean\` は、開像条件から「文献に由来する入力」を組み立てる役割を持つ。
+`TopMainZj.lean` は、開像条件から「文献に由来する入力」を組み立てる役割を持つ。
 
 ソース上では、例えば次の理論・結果の名前が現れる。
 
@@ -386,7 +386,7 @@ s \longleftrightarrow 1-s
 
 ## 8. 小さなクラス数・p進コホモロジーに関係する補助経路
 
-元アーカイブの特徴的な部分として、\`SmallClassNumbers/\` 以下の4ファイルがある。
+元アーカイブの特徴的な部分として、`SmallClassNumbers/` 以下の4ファイルがある。
 
 ### 8.1 ClassNumberThree.lean
 
@@ -398,18 +398,18 @@ s \longleftrightarrow 1-s
 
 という形の結果を証明している。ここで \(K^\ast_3\) はコード中で定義された特定の二次体である。
 
-さらに、p進的な係数環 \(O\)、素数 \(l\)、指数 \(e\) に対し、\`len\` という量を定義する。
+さらに、p進的な係数環 \(O\)、素数 \(l\)、指数 \(e\) に対し、`len` という量を定義する。
 
-コード上では、\`len\` はある \`ShaU\` 型の部分構造の \(O\)-加群としての長さ（module length）である。
+コード上では、`len` はある `ShaU` 型の部分構造の \(O\)-加群としての長さ（module length）である。
 
-そして \`Bound\` という命題で、一定の条件を満たす素数の有限集合について、
+そして `Bound` という命題で、一定の条件を満たす素数の有限集合について、
 
 - その長さが無限大にならないこと
 - 対数で重み付けした長さの合計が、\(e\) の多項式程度で抑えられること
 
 を要求する。
 
-最後に、\`bound_of\` は \`U3.CorGK\` からこの \`Bound\` を導く。
+最後に、`bound_of` は `U3.CorGK` からこの `Bound` を導く。
 
 ### 8.2 LenEqZeroIff.lean
 
@@ -423,19 +423,19 @@ s \longleftrightarrow 1-s
 
 という対応を形式化する。
 
-ここで \`Vanish\` は、Galois群上の連続なコサイクルが、指定された局所条件のもとでコバウンダリとして表せる、という形の消滅条件である。
+ここで `Vanish` は、Galois群上の連続なコサイクルが、指定された局所条件のもとでコバウンダリとして表せる、という形の消滅条件である。
 
 つまり、加群の長さがゼロであることと、コホモロジー的な障害が消えることを対応させている。
 
-さらに \`Bound\` から、ある大きな素数について \`Vanish\` が成立する条件を与える \`Large\` を導く。
+さらに `Bound` から、ある大きな素数について `Vanish` が成立する条件を与える `Large` を導く。
 
 直感的には、**代数的な長さの評価を、Galoisコホモロジーの消滅条件へ翻訳する**役割を担う。
 
 ### 8.3 OnePoint.lean
 
-\`OnePoint\` は、ある種の局所的なデータとGalois表現の条件から、印付きの点・局所環・表現などの組を構成する存在命題である。
+`OnePoint` は、ある種の局所的なデータとGalois表現の条件から、印付きの点・局所環・表現などの組を構成する存在命題である。
 
-\`onePoint\` の仮定には、概ね次の種類の入力が現れる。
+`onePoint` の仮定には、概ね次の種類の入力が現れる。
 
 - CohInp：コホモロジー的入力
 - LemmaM、LemmaM'、LemmaP：補助的な局所・変形理論上の補題
@@ -448,19 +448,19 @@ s \longleftrightarrow 1-s
 
 ### 8.4 CorGKOf.lean
 
-\`CorGKOf.lean\` は、これらの補助条件をまとめて \`U3.CorGK\` を導く。
+`CorGKOf.lean` は、これらの補助条件をまとめて `U3.CorGK` を導く。
 
 さらに、
 
-\`litN\`
+`litN`
 
 という命題で、文献由来の局所表現論・保型性・Galoisコホモロジー・CMアーベル幾何の入力をまとめる。
 
 その後、
 
-\`published_hypotheses_from_patching_alt\`
+`published_hypotheses_from_patching_alt`
 
-を通じて必要な仮定を組み立て、\`corGK\` と \`bound\` へつなげている。
+を通じて必要な仮定を組み立て、`corGK` と `bound` へつなげている。
 
 ここで重要なのは、既存文献の結果をどのような型として受け入れ、どのように組み合わせているかを明示している点である。人間による検証では、これらの「文献由来の入力」の正確な仮定・結論・出典対応を一つずつ確認する必要がある。
 
@@ -474,7 +474,7 @@ s \longleftrightarrow 1-s
 |---|---|---|
 | 位置づけ | 元の主張・証明アーカイブのミラー | Alpögeの証明を土台にした短い書き直し |
 | Lean | 4.33.1 | 4.35.0 |
-| 数学ライブラリ | Mathlibの指定コミット \`0df444a...\` | Mathlibの指定コミット \`56a00585...\` |
+| 数学ライブラリ | Mathlibの指定コミット `0df444a...` | Mathlibの指定コミット `56a00585...` |
 | 規模 | README記載で17,374,215行 | 読みやすい版約30万行、コンパクト版約7.6万行 |
 | 構成 | 多数の基礎理論・研究モジュールを含む | 背景理論と証明の流れを再構成 |
 | ビルド・検査 | READMEに結果なし | READMEにビルド・カーネル検査・独立検査の結果あり |
@@ -513,15 +513,15 @@ s \longleftrightarrow 1-s
 
 1. README記載のLean 4.33.1を用意する。
 2. Mathlibを指定コミットに固定する。
-3. \`lakefile.toml\` に列挙されたdefault targetsをビルドする。
-4. \`src/Main.lean\` の5つの定理が最終的に型検査されるか確認する。
+3. `lakefile.toml` に列挙されたdefault targetsをビルドする。
+4. `src/Main.lean` の5つの定理が最終的に型検査されるか確認する。
 5. 最終定理の公理依存関係を調べる。
 6. importされる文献由来の定理・補助理論・各定義の仮定を個別に確認する。
 7. 必要に応じて、独立検査器や別環境で再検査する。
 
 現時点では、このリポジトリのREADMEにビルド・カーネル検査結果が含まれていないため、検査ログが別途得られない限り、これらは未確認項目として扱うべきである。
 
-なお、巨大なソースを取得・展開できたことや、\`lakefile.toml\` にビルド対象が列挙されていることだけでは、ビルド成功の証明にはならない。
+なお、巨大なソースを取得・展開できたことや、`lakefile.toml` にビルド対象が列挙されていることだけでは、ビルド成功の証明にはならない。
 
 ---
 
@@ -530,13 +530,13 @@ s \longleftrightarrow 1-s
 今回のリポジトリを調べたことで、先に見た短縮版だけでは見えにくかった点が明確になった。
 
 1. **元アーカイブは極めて大規模である。** README記載では、17,374,215行、175,187個のLeanソースファイルからなる。
-2. **最終定理は短い入口から呼び出される。** \`src/Main.lean\` は \`Supplements/Kernels/MainTheoremsAll\` の結果を最終名に結び付ける。
+2. **最終定理は短い入口から呼び出される。** `src/Main.lean` は `Supplements/Kernels/MainTheoremsAll` の結果を最終名に結び付ける。
 3. **中心は全ディリクレ指標の右半平面非零性である。** そこから関数等式・ガンマ因子・反射対称性を使って臨界線の主張へ進む。
 4. **大規模な保型・Galois・算術幾何の構成が必要になる。** 文献由来の局所表現論、保型性、CM・アーベル幾何、p進コホモロジーなどが組み合わされている。
-5. **小クラス数・コホモロジーの補助経路も含まれる。** \`ClassNumberThree\`、\`LenEqZeroIff\`、\`OnePoint\`、\`CorGKOf\` がその一例である。
+5. **小クラス数・コホモロジーの補助経路も含まれる。** `ClassNumberThree`、`LenEqZeroIff`、`OnePoint`、`CorGKOf` がその一例である。
 6. **このミラーの機械検査状況は未確認である。** README自身がビルド・カーネル検査結果を含めていないと明記している。
 
-したがって、このアーカイブは、元の形式化の広がりや依存関係を研究するための重要な資料として扱うのが適切である。一方、検証状況については、別の短縮版 \`lsernau/grh-lean\` の公開報告と混同せず、このミラー自身の再現・検査結果を確認する必要がある。
+したがって、このアーカイブは、元の形式化の広がりや依存関係を研究するための重要な資料として扱うのが適切である。一方、検証状況については、別の短縮版 `lsernau/grh-lean` の公開報告と混同せず、このミラー自身の再現・検査結果を確認する必要がある。
 
 ---
 
